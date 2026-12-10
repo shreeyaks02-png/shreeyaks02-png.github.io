@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Shreeya Koppa Santosh — AI & ML Engineer (Aspiring)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#05050a;--violet:#7B5CFF;--cyan:#4CF3FF;--magenta:#FF3DAE;--ghost:#F2F2FA;--mute:#9494b0;--line:rgba(242,242,250,.09);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--void:#05050a}}
+:root[data-theme="dark"]{--void:#05050a}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:inherit}
+body{background:var(--void);color:var(--ghost);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--violet);color:var(--void)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(5,5,10,.7) 100%)}
+#ring,#dot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none}
+@media (hover:hover) and (pointer:fine){body{cursor:none}a,button{cursor:none}#ring,#dot{display:block}}
+#ring{width:24px;height:24px;border:1px solid var(--cyan);border-radius:50%;mix-blend-mode:screen;transition:width .25s,height .25s,border-color .25s}
+#ring.h{width:58px;height:58px;border-color:var(--magenta)}
+#dot{width:4px;height:4px;background:var(--cyan);border-radius:50%}
+#loader{position:fixed;inset:0;z-index:10000;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity 1s,visibility 1s}
+#loader.out{opacity:0;visibility:hidden}
+#loader b{font:600 13px 'Sora';letter-spacing:.5em;color:var(--mute)}
+#loader i{display:block;width:200px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan));transform-origin:left;animation:ld 1.5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 6vw 24px;mix-blend-mode:difference}
+.logo{font:700 16px 'Sora';letter-spacing:.18em}.logo span{color:var(--cyan)}
+nav div{display:flex;gap:36px;font:400 11px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}
+nav a{color:var(--mute);text-decoration:none;transition:color .3s}nav a:hover{color:var(--ghost)}
+@media(max-width:760px){nav div{gap:16px;font-size:10px}}
+section{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 6vw}
+.hero{height:100vh;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+.eyebrow{font:400 11px 'JetBrains Mono';letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:up 1s .3s forwards}
+.eyebrow:before{content:'';width:24px;height:1px;background:var(--cyan)}
+h1{font:800 clamp(2.6rem,9.5vw,8rem)/.98 'Sora';letter-spacing:.01em;background:linear-gradient(180deg,#fff 0%,#cfcfe8 55%,#8f8fc0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:up 1.2s .5s forwards}
+.hero p{max-width:520px;margin-top:28px;color:var(--mute);font-weight:300;line-height:1.7;opacity:0;animation:up 1.2s .8s forwards}
+.cue{position:absolute;bottom:40px;font:400 10px 'JetBrains Mono';letter-spacing:.2em;color:var(--mute);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:up 1s 1.4s forwards}
+.cue:after{content:'';width:1px;height:38px;background:linear-gradient(var(--cyan),transparent)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+.num{font:400 11px 'JetBrains Mono';color:var(--violet);letter-spacing:.2em;display:block;margin-bottom:16px}
+h2{font:600 clamp(1.8rem,4.2vw,3.1rem)/1.15 'Sora';max-width:720px}
+.about{min-height:100vh;display:flex;align-items:center;text-align:center;padding:120px 0}
+.about .wrap{max-width:900px}
+.about .num{color:var(--magenta)}
+.about h2{max-width:none;font-weight:500;line-height:1.4;font-size:clamp(1.5rem,3.6vw,2.7rem)}
+.about em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.about p{color:var(--mute);margin:32px auto 0;max-width:600px;line-height:1.8;font-weight:300}
+.focus,.exp{padding:130px 0}
+.head{margin-bottom:64px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{position:relative;padding:36px 30px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s,border-color .5s;will-change:transform}
+.card:hover{transform:translateY(-8px);border-color:rgba(123,92,255,.5);box-shadow:0 30px 60px -22px rgba(123,92,255,.35)}
+.idx{font:400 11px 'JetBrains Mono';color:var(--mute);letter-spacing:.15em}
+.card svg{width:42px;height:42px;margin:24px 0 20px;display:block}
+.card h3{font:600 21px 'Sora';margin-bottom:12px}
+.card p{color:var(--mute);font-size:14.5px;line-height:1.75;font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{font:400 10.5px 'JetBrains Mono';letter-spacing:.06em;padding:6px 11px;border-radius:99px;border:1px solid var(--line);color:var(--ghost);background:rgba(255,255,255,.03)}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:860px){.tl{grid-template-columns:1fr}}
+.when{font:400 11px 'JetBrains Mono';color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+.tl h3{font:600 20px/1.3 'Sora';margin:14px 0 6px}
+.org{color:var(--ghost);font-size:14px;margin-bottom:14px;opacity:.85}
+.stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+.stats div{font-family:'JetBrains Mono'}.stats b{display:block;font:500 26px 'JetBrains Mono'}.stats span{font-size:10px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.cta{padding:120px 0 40px;text-align:center}
+.cta .card{max-width:740px;margin:0 auto;padding:64px 6vw;overflow:hidden}
+.cta .card:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(76,243,255,.14),transparent 60%);pointer-events:none}
+.cta h2{margin:0 auto 18px;position:relative}.cta p{position:relative;max-width:420px;margin:0 auto 34px}
+.btn{position:relative;display:inline-flex;gap:10px;font:500 12px 'JetBrains Mono';letter-spacing:.15em;text-transform:uppercase;color:var(--void);background:linear-gradient(90deg,var(--cyan),var(--violet));padding:16px 34px;border-radius:99px;text-decoration:none;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.btn:hover{transform:scale(1.05);box-shadow:0 12px 40px -8px rgba(76,243,255,.55)}
+footer{position:relative;z-index:2;padding:50px 6vw 40px;text-align:center;font:400 11px 'JetBrains Mono';color:var(--mute);letter-spacing:.1em}
+.proj,.cred{padding:130px 0}
+.pg,.cg{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pg .big{grid-column:1/-1}
+@media(max-width:860px){.pg,.cg{grid-template-columns:1fr}}
+.list{list-style:none;margin-top:16px;display:grid;gap:12px}
+.list li{font-size:14px;line-height:1.55;color:var(--mute);padding-left:18px;position:relative;font-weight:300}
+.list li:before{content:'';position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--cyan)}
+.list b{color:var(--ghost);font-weight:500}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn.ghost{background:transparent;color:var(--ghost);border:1px solid rgba(242,242,250,.25)}
+.btn.ghost:hover{box-shadow:0 12px 40px -8px rgba(123,92,255,.55);border-color:var(--violet)}
+.avatar{position:relative;width:min(220px,52vw);aspect-ratio:1;margin:0 auto 44px;border-radius:50%;animation:fl 6s ease-in-out infinite}
+.avatar:before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--cyan),var(--violet),var(--magenta),var(--cyan));animation:spin 10s linear infinite}
+.avatar:after{content:'';position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.38),transparent 65%);z-index:-1;filter:blur(8px)}
+.avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--void);display:block}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="loader"><b>SHREEYA</b><i></i></div>
+<div id="ring"></div><div id="dot"></div>
+<canvas id="gl"></canvas><div class="vig"></div>
+
+<nav><div class="logo">S<span>·</span>K<span>·</span>S</div>
+<div><a href="#about">About</a><a href="#proj">Work</a><a href="#exp">Path</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero">
+  <div class="eyebrow">AI &amp; ML Engineer (Aspiring) · Future Entrepreneur</div>
+  <h1>SHREEYA<br>KOPPA SANTOSH</h1>
+  <p>Always curious. Always learning. Always building — intelligent, real-world solutions with Python, deep learning and a lot of hands-on projects.</p>
+  <div class="cue">Descend</div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap rv">
+    <span class="num">00 — ABOUT</span>
+    <h2>I build with <em>curiosity</em> first — turning ideas into <em>intelligent, real-world</em> solutions.</h2>
+    <p>Driven by innovation and entrepreneurship, I enjoy experimenting with new technologies, collaborating with others, and taking on challenges that push me past my comfort zone. Currently seeking internships, projects and collaborations in AI, Machine Learning and software development.</p>
+  </div>
+</section>
+
+<section class="focus" id="focus">
+  <div class="wrap">
+    <div class="head rv"><span class="num">01 — FOCUS</span><h2>Two directions I'm building in.</h2></div>
+    <div class="grid">
+      <div class="card rv">
+        <span class="idx">F.01</span>
+        <svg viewBox="0 0 44 44" fill="none" stroke="#4CF3FF"><circle cx="22" cy="22" r="19"/><circle cx="22" cy="22" r="8"/><path d="M22 3v7M22 34v7M3 22h7M34 22h7"/></svg>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>Deep learning and applied research — learning how to build models that are useful, and responsible.</p>
+        <div class="tags"><span>Python</span><span>Deep Learning</span><span>NLP</span><span>Transformers</span></div>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="idx">F.02</span>
+        <svg viewBox="0 0 44 44" fill="none" stroke="#7B5CFF"><path d="M8 30 22 6l14 24H8Z"/><path d="m8 30 14-8 14 8"/></svg>
+        <h3>Software &amp; Web</h3>
+        <p>Solid foundations in systems and code, from low-level C to Java and modern web development.</p>
+        <div class="tags"><span>C</span><span>Java</span><span>SQL</span><span>HTML/CSS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="proj">
+  <div class="wrap">
+    <div class="head rv"><span class="num">02 — WORK</span><h2>Projects I've built and explored.</h2></div>
+    <div class="pg">
+      <div class="card big rv">
+        <span class="idx">P.01 · FLAGSHIP</span>
+        <h3 style="margin-top:20px">Multilingual Government Assistance System</h3>
+        <p>Transformer-based system with implicit need inference and explainable recommendations. It detects citizens' unstated needs across English, Hindi and Kannada using XLM-R, then matches them to scheme, welfare and NGO records via RAG and Gemini — explaining each result, with official links, in the user's own language.</p>
+        <div class="tags"><span>Python</span><span>Streamlit</span><span>NLP</span><span>XLM-R</span><span>RAG</span><span>Google Gemini</span><span>SQLite</span></div>
+      </div>
+      <div class="card rv">
+        <span class="idx">P.02</span>
+        <h3 style="margin-top:20px">TripWise AI</h3>
+        <p>A multi-agent travel planner that builds itineraries, optimizes budgets and compares destinations using the Gemini API. Explainable AI gives reasons for each recommendation, and trip history is stored in SQLite.</p>
+        <div class="tags"><span>Python</span><span>Streamlit</span><span>Explainable AI</span><span>SQLite</span></div>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="idx">P.03</span>
+        <h3 style="margin-top:20px">Hand Gesture &amp; Sign Language Recognition</h3>
+        <p>A real-time system that detects hand gestures and recognizes simple sign language from a live camera feed.</p>
+        <div class="tags"><span>Python</span><span>MediaPipe</span><span>OpenCV</span></div>
+      </div>
+      <div class="card rv">
+        <span class="idx">P.04</span>
+        <h3 style="margin-top:20px">Smart Helmet Ignition Control</h3>
+        <p>An IoT safety system that allows the ignition to start only when the helmet is worn, using sensors and microcontroller components to improve rider safety.</p>
+        <div class="tags"><span>IoT</span><span>Embedded Systems</span></div>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="idx">P.05 · RESEARCH</span>
+        <h3 style="margin-top:20px">Emotion Detection in Podcast Transcripts</h3>
+        <p>Reviewed NLP and deep-learning emotion–music systems, identified context and data gaps, and proposed a BERT-based approach to recommend mood-aligned music from podcast transcripts.</p>
+        <div class="tags"><span>Deep Learning</span><span>NLP</span><span>BERT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="exp">
+  <div class="wrap">
+    <div class="head rv"><span class="num">03 — PATH</span><h2>Where I'm learning and contributing now.</h2></div>
+    <div class="tl">
+      <div class="card rv">
+        <span class="when">Jun 2026 — Present</span>
+        <h3>AI Research Intern</h3>
+        <div class="org">CARA · Center for Applied and Responsible AI, RV University · Bengaluru</div>
+        <p>Conducting applied research in Artificial Intelligence and Machine Learning under faculty supervision.</p>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="when">Sep 2025 — Nov 2026</span>
+        <h3>Content Team Member</h3>
+        <div class="org">Google Developer Groups (GDG) · RV University · Bengaluru</div>
+        <p>Created promotional copy, event announcements and post-event summaries for technical workshops, hackathons and speaker sessions.</p>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div><b>5</b><span>Projects built</span></div>
+      <div><b>8</b><span>Hackathons</span></div>
+      <div><b>8</b><span>Certifications</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cred" id="cred">
+  <div class="wrap">
+    <div class="head rv"><span class="num">04 — CREDENTIALS</span><h2>Education, skills, and the rooms I've built in.</h2></div>
+    <div class="cg">
+      <div class="card rv">
+        <span class="idx">EDUCATION</span>
+        <h3 style="margin-top:20px">B.Tech, Computer Science (AI &amp; ML)</h3>
+        <div class="org">RV University · 2024 – 2028</div>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="idx">SKILLS</span>
+        <div class="tags" style="margin-top:20px"><span>C</span><span>Python</span><span>SQL</span><span>Java</span><span>HTML</span><span>CSS</span><span>Machine Learning Basics</span><span>Problem Solving</span><span>VS Code</span><span>Canva</span><span>Thunkable</span><span>Overleaf</span></div>
+      </div>
+      <div class="card rv">
+        <span class="idx">HACKATHONS</span>
+        <ul class="list">
+          <li><b>Smart India Hackathon</b> — top 16 teams, internal college round</li>
+          <li><b>ISRO Hackathon</b> — built an innovative problem-solving prototype</li>
+          <li><b>AWS &amp; E-Cell Hacktoberfest Hack Day 2026</b> — cloud-driven team sprint</li>
+          <li><b>Google Developers TechSprint</b> — built and pitched a rapid prototype</li>
+          <li><b>IBM Qiskit Quantum Hackathon</b> — quantum algorithms and circuits</li>
+          <li><b>Kapadwaj Mini Agentic Hackathon</b> — autonomous AI agent workflow</li>
+          <li><b>INNOVATEX '26 / DATAQUEST '26</b> — data-driven problem solving</li>
+          <li><b>Google Student Ambassador 2026</b> — Pitch Edition, AI for real-world problems</li>
+        </ul>
+      </div>
+      <div class="card rv" style="transition-delay:.12s">
+        <span class="idx">CERTIFICATIONS</span>
+        <ul class="list">
+          <li><b>AI Foundations</b> — OpenAI Academy, Jul 2026</li>
+          <li><b>Prompt Engineering with GitHub Copilot</b> — Microsoft &amp; Simplilearn, Jul 2026</li>
+          <li><b>Generative AI in Azure AI Foundry</b> — CloudThat, Microsoft &amp; nasscom, Mar 2026</li>
+          <li><b>Intro to Generative AI Studio</b> — Google Cloud &amp; Simplilearn, Jan 2026</li>
+          <li><b>AI Fluency for Students</b> — Anthropic</li>
+          <li><b>AI Skills Passport</b> — EY &amp; Microsoft</li>
+          <li><b>Computer Networking Basics</b> — IBM SkillsBuild, Aug 2025</li>
+          <li><b>SQL (Basic)</b> — HackerRank, Apr 2025</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="card rv">
+      <h2>Let's build something.</h2>
+      <p>Open to internships, projects and collaborations in AI, ML and software development.</p>
+      <div class="btns"><a class="btn" href="https://www.linkedin.com/in/shreeya-koppa-santosh-a6079236b" target="_blank" rel="noopener">LinkedIn →</a><a class="btn ghost" href="https://github.com/shreeyaks02-png" target="_blank" rel="noopener">GitHub →</a></div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 SHREEYA KOPPA SANTOSH · ALWAYS CURIOUS. ALWAYS LEARNING. ALWAYS BUILDING.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+// loader + reveal (work even if WebGL fails)
+addEventListener('load',()=>setTimeout(()=>$('#loader').classList.add('out'),1500));
+setTimeout(()=>$('#loader').classList.add('out'),4000);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// cursor
+const ring=$('#ring'),dot=$('#dot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function c(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;ring.style.left=cx+'px';ring.style.top=cy+'px';requestAnimationFrame(c)})();
+document.querySelectorAll('a,.card').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('h'));el.addEventListener('mouseleave',()=>ring.classList.remove('h'))});
+// WebGL
+if(typeof THREE==='undefined')return;
+let R;try{R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true})}catch(e){return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);C.position.z=8;
+const N=innerWidth<760?3500:6000,rnd=Math.random;
+const sphere=()=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const r=3.2+rnd()*.4,t=rnd()*6.283,p=Math.acos(rnd()*2-1);a[i*3]=r*Math.sin(p)*Math.cos(t);a[i*3+1]=r*Math.sin(p)*Math.sin(t);a[i*3+2]=r*Math.cos(p)}return a};
+const knot=()=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const t=rnd()*6.283,u=.9+rnd()*.5,k=2.4+u*Math.cos(3*t);a[i*3]=k*Math.cos(2*t)*.9;a[i*3+1]=k*Math.sin(2*t)*.9;a[i*3+2]=u*Math.sin(3*t)*.9}return a};
+const lattice=()=>{const a=new Float32Array(N*3);for(let i=0;i<N*3;i++)a[i]=(rnd()*2-1)*3.4;return a};
+const T=[sphere(),knot(),lattice()];
+const G=new THREE.BufferGeometry(),pos=new Float32Array(T[0]),col=new Float32Array(N*3);
+const A=new THREE.Color(0x4CF3FF),B=new THREE.Color(0x7B5CFF),M=new THREE.Color(0xFF3DAE);
+for(let i=0;i<N;i++){const t=rnd(),c=t<.45?A.clone().lerp(B,t/.45):B.clone().lerp(M,(t-.45)/.55);col.set([c.r,c.g,c.b],i*3)}
+G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));
+const P=new THREE.Points(G,new THREE.PointsMaterial({size:.028,vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(P);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,1),new THREE.MeshBasicMaterial({color:0x7B5CFF,wireframe:true,transparent:true,opacity:.18}));S.add(core);
+let rx=0,ry=0,sp=0;
+addEventListener('mousemove',e=>{ry=(e.clientX/innerWidth-.5)*.6;rx=(e.clientY/innerHeight-.5)*.6});
+const us=()=>{const h=document.documentElement.scrollHeight-innerHeight;sp=h>0?scrollY/h:0};addEventListener('scroll',us);us();
+const clk=new THREE.Clock();
+(function loop(){
+ const t=clk.getElapsedTime(),st=sp*2,i0=Math.min(2,Math.floor(st)),i1=Math.min(2,i0+1),k=st-i0,a=T[i0],b=T[i1],arr=G.attributes.position.array;
+ for(let i=0;i<N;i++){const n=Math.sin(t*.6+i)*.03,m=Math.cos(t*.5+i)*.03,j=i*3;
+  arr[j]=a[j]+(b[j]-a[j])*k+n;arr[j+1]=a[j+1]+(b[j+1]-a[j+1])*k+m;arr[j+2]=a[j+2]+(b[j+2]-a[j+2])*k+n}
+ G.attributes.position.needsUpdate=true;
+ P.rotation.y=t*.05;core.rotation.y=-t*.08;core.rotation.x=t*.03;
+ C.rotation.x+=(rx-C.rotation.x)*.04;C.rotation.y+=(ry-C.rotation.y)*.04;
+ R.render(S,C);requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{if(!innerWidth||!innerHeight)return;C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+})();
+</script>
+</body>
+</html>
